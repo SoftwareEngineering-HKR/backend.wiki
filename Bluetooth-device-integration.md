@@ -42,8 +42,27 @@ As mentioned above the server will send "rdy" when it establishes a connection t
  the server will respond with "pong". This should be checked by the device and if it has not received a "pong" message from the server within a certain timespan it has to automatically disconnect and re-advertise itself. (For testing I send a ping every 15s and I disconnected if the device has not received a pong reply within 30 seconds. The server will check every 5min if all bluetooth devices are there, if it recognizes that a bluetooth device is disconnected it will try to reconnect.
  ## Testing
 ### Pairing a device
-A bluetooth device has to be paired through the websocket for the frontend. Connect to it using postman: `ws://localhost:8080`
-After the server is started up you can scan for bluetooth devices if you send this message as JSON into the websocket:
+A bluetooth device has to be paired through the websocket for the frontend.
+Connect the the websocket through postman. Then create an account by sending a post request to: `http://localhost:8081/signup` with this body:
+```JSON
+{
+    "username": "user",
+    "password": "password"
+}
+```
+Update the users role from `user` to `admin` in the db. (Connect via the VSCode database client extension):  
+```SQL
+UPDATE USERS SET type='admin' WHERE username='user';
+```
+After send a login request to `http://localhost:8081/login`, this retrieves a new access token:
+```JSON
+{
+    "username": "user",
+    "password": "password"
+}
+```
+Then connect to the websocket with the access token you got from before: `ws://localhost:8080?token=<YOURTOKEN>`  
+Now you can scan for bluetooth devices if you send this message as JSON into the websocket:
   ```JSON
 {
     "type": "get bluetooth devices",
@@ -74,19 +93,23 @@ Your device should show up in the list, so connect with it by sending this messa
 }
 ```
 ### Communicating with the device
-If the device connected to your computer, it can be checked if the server has registered the device by looking into the db. I do this with a VScode extension called Database Client. The registered device should be in the device table. For now a user and a connection to the device has to be added via SQL: (change the device name)
-```SQL
-INSERT  INTO  "users"("password","username","type","id") VALUES('admin','admin','admin','6a77949f-4a2d-4d17-9fc2-62c7249d1a58');
-INSERT  INTO  "user_devices"("id_user","id_device") VALUES('6a77949f-4a2d-4d17-9fc2-62c7249d1a58','YOURDEVICENAME');
-```
-Then the device's value (if its not a sensor) can be changed by connection via the websocket.
-Then send:
-  ```JavaScript
+If the device connected to your computer, it can be checked if the server has registered the device by looking into the db. I do this with a VScode extension called Database Client. The registered device should be in the device table.
+Now add a connection between your user and the device, the userId has to be retrieved from the database itself for now.
+```JSON
+{
+    "type": "add user to device",
+    "payload": {
+        "userId": "YOURUSERID",
+        "deviceId": "DEVICEID"
+    }
+}
+Then the device's value (if its not a sensor) can be changed:
+  ```JSON
 {
 	"type":  "update value",
 	"payload":
 	{
-		"id":  "YOURDEVICENAME",
+		"id":  "DEVICEID",
 		"value":  1
 	}
 }
@@ -94,16 +117,15 @@ Then send:
 The device should get an bluetooth message and change its state.
 
 For devices like sensors the integration can be checked similarly. Add a connection to the device in the db as well. Then connect to the websocket. If everything worked and the device sends different values the websocket should show:
-```JavaScript
+```JSON
 {	
-	"type":
-		"update value",
-		"payload":
-			{
-				"deviceID": "deviceTest1",
-				"content":"26"
-			}
+    "type": "update value",
+    "payload": {
+        "deviceID": "DEVICEID",
+	"content":"26"
+    }
 }
 ```
-That is all there is to test for now.
-**Important**: Right now the only accepted device types are: 'light', 'button', 'gas', 'steam', 'humidity', 'buzz', 'servo', 'fan', 'display' so please send your register packet with the one of those types for testing.
+
+Accepted device types are:
+light, button, gas, steam, humidity, buzz, servo, fan, display, photo, motion, temperature, tilt, brightness, door, window
