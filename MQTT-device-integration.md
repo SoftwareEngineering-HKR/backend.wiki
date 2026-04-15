@@ -1,4 +1,4 @@
-# Device - Backend connection integration v1
+# Device - Backend connection integration
 What do you have to do:
  - start the backend with docker (note: if you use windows please read the repos README)
  - if the device discovery works correctly the devices should find the server automatically
