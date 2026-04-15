@@ -1,4 +1,4 @@
-# Bluetooth Device - Backend connection integration v1 
+# Bluetooth Device - Backend connection integration
 Start the backend with docker (note: if you use windows please read the repos README; where it talks about the Networkdiscovery, the same applies to bluetooth as well)
 
 ## Communication
