@@ -36,7 +36,38 @@ Connect to the websocket with the access token from the authentication: `ws://lo
 ## Available Messages frontend -> backend:
 ### Section: Room
 #### Get Rooms
----Missing---
+Message to retrieve list of rooms.
+```JavaScript
+{
+    type: "get all rooms",
+}
+```
+Response:  
+on success:
+```JavaScript
+{
+    type: "rooms",
+    payload: {
+        rooms: [
+            {
+                id: "b268acd6-b0a7-4efc-b07b-0201b7be7cb7",
+                name: "test"
+            }
+        ]
+    }
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Could not get all rooms."
+		}
+}
+```
 #### Create Room
 Can add room to db. (Response from backend not implemented yet)
 ```JavaScript
@@ -73,7 +104,65 @@ Delete a room (Response from backend not implemented yet)
 ```
 ### Section: Device
 #### Get all devices
----Missing---
+This message gets all devices that are available, every device is listed with its connected users.
+```JavaScript
+{
+    type: "get all device info"
+}
+```
+Response:  
+on success:
+```JavaScript
+{
+    "type": "device info",
+    "payload": {
+        "devices": [
+            {
+                "id": "someSensor",
+                "room": null,
+                "type": "steam",
+                "online": true,
+                "ip": "127.0.0.1",
+                "name": null,
+                "description": null,
+                "sensor": true,
+                "value": "82",
+                "max_value": "100",
+                "min_value": "0",
+                "scale_name": null,
+                "users": [
+                    {
+                        "id": "23c272fa-80b7-43e7-976b-f6c38e39de52",
+                        "type": "user",
+                        "username": "test3"
+                    },
+                    {
+                        "id": "0790e354-8f4b-4fd4-b54b-a3756f19bf81",
+                        "type": "admin",
+                        "username": "example"
+                    },
+                    {
+                        "id": "ddb4cd12-95dd-4a44-aa31-131dbb25df40",
+                        "type": "admin",
+                        "username": "user"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Could not get device info."
+		}
+}
+```
 #### Get Bluetooth devices
 This should be used for the "manual" connection process. This will retrieve a list of close bluetooth devices that are not connected to anything right now [format](#bluetooth-device-list), the admin should then choose a device which they want to connect to and connect to it with the next message.
 ```JavaScript
@@ -82,7 +171,7 @@ This should be used for the "manual" connection process. This will retrieve a li
 	payload: {}
 }
 ```
-Response: 
+Response:  
 on failure (or the server crashes :))):
 ```JavaScript
 {
@@ -105,7 +194,7 @@ This will pair with the bluetooth device and enable communication to and from it
 		}
 }
 ```
-Response:
+Response:  
 on success:
 ```JavaScript
 {
@@ -164,7 +253,7 @@ Change the state of a device. (Example: switch light from off to on)
 		}
 }
 ```
-Response:
+Response:  
 if no access:
 ```JavaScript
 {
@@ -190,7 +279,39 @@ if general backend error:
 if success: So here we dont get an immediate response as the device has to be contacted. The best way to show an successful value update would be to have a timer from where the update command has been send from the frontend to see if a `update value` message comes back within a certain time-frame. (More on the message later) If no message arrives then an error should be displayed to the user as we should assume that the device did not change its state.
 ### Section: Admin
 #### Get users
----Missing---
+Message to get a list of all users.
+```JavaScript
+{
+    type: "get users"
+}
+```
+Response:  
+on success:
+```JavaScript
+{
+    "type": "users",
+    "payload": {
+        "users": [
+            {
+                "id": "ddb4cd12-95dd-4a44-aa31-131dbb25df40",
+                "username": "user",
+                "type": "admin"
+            }
+        ]
+    }
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to get users."
+		}
+}
+```
 #### Update user role
 Message to update the role of a user, can be used for both promoting and demoting users. The role can either be "admin" or "user".
 ```JavaScript
