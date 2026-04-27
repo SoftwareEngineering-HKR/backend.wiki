@@ -249,7 +249,7 @@ Change the state of a device. (Example: switch light from off to on)
 	payload: 
 		{
 			id: "deviceID",
-			value: 1
+			value: "1"
 		}
 }
 ```
