@@ -19,7 +19,7 @@ As mentioned above the server will send "rdy" when it establishes a connection t
 	"deviceType": "light",
 	"maxVal": 1,
 	"minVal": 0,
-	"sensor": False
+	"sensor": false
 }
  ```
  Then the server will respond with "reg" if everything went well. 
