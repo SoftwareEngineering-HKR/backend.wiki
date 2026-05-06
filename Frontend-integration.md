@@ -42,7 +42,9 @@ Message to retrieve list of rooms.
     type: "get all rooms",
 }
 ```
-Response:  
+<details>
+<summary>Response</summary>
+
 on success:
 ```JavaScript
 {
@@ -68,19 +70,48 @@ on failure:
 		}
 }
 ```
+</details>
+
 #### Create Room
-Can add room to db. (Response from backend not implemented yet)
+Can add room to db.
 ```JavaScript
 {
 	type: "create room",
 	payload: 
 		{
-			name: "room name"
+			name: "ROOMNAME"
 		}
 }
 ```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+    type: "action response",
+    payload: 
+        {
+            statusCode: 200,
+            message: "Successfully created room ROOMNAME"
+         }
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to create room!"
+		}
+}
+```
+</details>
+
 #### Update Room
-Update the name of a room (Response from backend not implemented yet)
+Update the name of a room
 ```JavaScript
 {
 	type: "update room",
@@ -91,8 +122,35 @@ Update the name of a room (Response from backend not implemented yet)
 		}
 }
 ```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+    type: "action response",
+    payload: 
+        {
+            statusCode: 200,
+            message: "Successfully updated room roomID"
+         }
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to update room!"
+		}
+}
+```
+</details>
+
 #### Delete Room
-Delete a room (Response from backend not implemented yet)
+Delete a room
 ```JavaScript
 {
 	type: "delete room",
@@ -102,6 +160,33 @@ Delete a room (Response from backend not implemented yet)
 		}
 }
 ```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+    type: "action response",
+    payload: 
+        {
+            statusCode: 200,
+            message: "Successfully deleted room roomID"
+         }
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to delete room!"
+		}
+}
+```
+</details>
+
 ### Section: Device
 #### Get all devices
 This message gets all devices that are available, every device is listed with its connected users.
@@ -110,7 +195,9 @@ This message gets all devices that are available, every device is listed with it
     type: "get all device info"
 }
 ```
-Response:  
+<details>
+<summary>Response</summary>
+
 on success:
 ```JavaScript
 {
@@ -163,6 +250,8 @@ on failure:
 		}
 }
 ```
+</details>
+
 #### Get Bluetooth devices
 This should be used for the "manual" connection process. This will retrieve a list of close bluetooth devices that are not connected to anything right now [format](#bluetooth-device-list), the admin should then choose a device which they want to connect to and connect to it with the next message.
 ```JavaScript
@@ -171,8 +260,37 @@ This should be used for the "manual" connection process. This will retrieve a li
 	payload: {}
 }
 ```
-Response:  
-on failure (or the server crashes :))):
+<details>
+<summary>Response</summary>
+
+on success:  
+```JavaScript
+{
+	type: "bluetooth devices",
+	payload: 
+	{
+		devices: [
+            {
+                id: "2C:CF:67:98:64:DB",
+                name: "picoTest1"
+            },
+            {
+                id: "F8:B3:B7:62:5B:66",
+                name: "Venus_F8B3B7625B66"
+            },
+            {
+                id: "C6:70:45:D9:6F:05",
+                name: "Triones:C67045D96F05"
+            },
+            {
+                id: "77:60:A8:09:66:47",
+                name: "Unknown"
+            }
+        ]
+	}
+}
+```
+on failure:
 ```JavaScript
 {
 	type: "action response",
@@ -183,6 +301,8 @@ on failure (or the server crashes :))):
 		}
 }
 ```
+</details>
+
 #### Connect to Bluetooth device
 This will pair with the bluetooth device and enable communication to and from it.
 ```JavaScript
@@ -194,7 +314,9 @@ This will pair with the bluetooth device and enable communication to and from it
 		}
 }
 ```
-Response:  
+<details>
+<summary>Response</summary>
+
 on success:
 ```JavaScript
 {
@@ -217,8 +339,10 @@ on failure:
 		}
 }
 ```
+</details>
+
 #### Update Device
-Update the name & description of device (Response from backend not implemented yet)
+Update the name & description of device
 ```JavaScript
 {
 	type: "update device",
@@ -230,8 +354,35 @@ Update the name & description of device (Response from backend not implemented y
 		}
 }
 ```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 200,
+			message: "Successfully updated device deviceID"
+		}
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to update device!"
+		}
+}
+```
+</details>
+
 #### Delete Device
-Delete a device (Response from backend not implemented yet)
+Delete a device
 ```JavaScript
 {
 	type: "delete device",
@@ -241,6 +392,33 @@ Delete a device (Response from backend not implemented yet)
 		}
 }
 ```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 200,
+			message: "Successfully deleted device deviceID."
+		}
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to delete device!"
+		}
+}
+```
+</details>
+
 #### Update device value
 Change the state of a device. (Example: switch light from off to on)
 ```JavaScript
@@ -253,8 +431,10 @@ Change the state of a device. (Example: switch light from off to on)
 		}
 }
 ```
-Response:  
-if no access:
+<details>
+<summary>Response</summary>
+
+on success:
 ```JavaScript
 {
 	type: "action response",
@@ -276,6 +456,8 @@ if general backend error:
 		}
 }
 ```
+</details>
+
 if success: So here we dont get an immediate response as the device has to be contacted. The best way to show an successful value update would be to have a timer from where the update command has been send from the frontend to see if a `update value` message comes back within a certain time-frame. (More on the message later) If no message arrives then an error should be displayed to the user as we should assume that the device did not change its state.
 ### Section: Admin
 #### Get users
@@ -285,7 +467,9 @@ Message to get a list of all users.
     type: "get users"
 }
 ```
-Response:  
+<details>
+<summary>Response</summary>
+
 on success:
 ```JavaScript
 {
@@ -312,6 +496,8 @@ on failure:
 		}
 }
 ```
+</details>
+
 #### Update user role
 Message to update the role of a user, can be used for both promoting and demoting users. The role can either be "admin" or "user".
 ```JavaScript
@@ -324,15 +510,17 @@ Message to update the role of a user, can be used for both promoting and demotin
 		}
 }
 ```
-Response:
-on success (will change wording to work for both promoting and demoting):
+<details>
+<summary>Response</summary>
+
+on success:
 ```JavaScript
 {
 	type: "action response",
 	payload: 
 		{
 			statusCode: 200,
-			message: "Promoted users successfully!"
+			message: "User role updated successfully!"
 		}
 }
 ```
@@ -347,6 +535,8 @@ on failure:
 		}
 }
 ```
+</details>
+
 #### Delete user
 Message to delete a user from the DB
 ```JavaScript
@@ -358,7 +548,9 @@ Message to delete a user from the DB
 		}
 }
 ```
-Response:
+<details>
+<summary>Response</summary>
+
 on success:
 ```JavaScript
 {
@@ -381,6 +573,8 @@ on failure:
 		}
 }
 ```
+</details>
+
 #### Assign device to user
 Message to connect a user to a device (so that the user has access to control the device)
 ```JavaScript
@@ -393,7 +587,9 @@ Message to connect a user to a device (so that the user has access to control th
 		}
 }
 ```
-Response:
+<details>
+<summary>Response</summary>
+
 on success:
 ```JavaScript
 {
@@ -416,6 +612,8 @@ on failure:
 		}
 }
 ```
+</details>
+
 ## Available Messages backend -> frontend:
 ### Device list
 Initial list of devices that the user has access to when connection is established. (note that fields like schedule are still missing)
@@ -454,34 +652,7 @@ Update that a device emits when it changed its state
 		}
 }
 ```
-### Bluetooth device list
-The backends response if the admin requests a bluetooth device scan
-```JavaScript
-{
-	type: "bluetooth devices",
-	payload: 
-	{
-		devices: [
-            {
-                id: "2C:CF:67:98:64:DB",
-                name: "picoTest1"
-            },
-            {
-                id: "F8:B3:B7:62:5B:66",
-                name: "Venus_F8B3B7625B66"
-            },
-            {
-                id: "C6:70:45:D9:6F:05",
-                name: "Triones:C67045D96F05"
-            },
-            {
-                id: "77:60:A8:09:66:47",
-                name: "Unknown"
-            }
-        ]
-	}
-}
-```
+
 ### Update device online state
 Update that a device emits when it goes on- or offline. In the example the device went offline.
 ```JavaScript
