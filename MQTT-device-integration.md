@@ -10,7 +10,7 @@ What do you have to do:
 	"type": "light",
 	"maxVal": 1,
 	"minVal": 0,
-	"sensor": False
+	"sensor": false
 }
  ```
 When that is done it can be checked if the server has registered the device by connecting to the websocket through postman.  
