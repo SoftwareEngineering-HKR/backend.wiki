@@ -156,7 +156,7 @@ Delete a room
 	type: "delete room",
 	payload: 
 		{
-			id: "roomID",
+			id: "roomID"
 		}
 }
 ```
@@ -310,7 +310,7 @@ This will pair with the bluetooth device and enable communication to and from it
 	type: "connect bluetooth device",
 	payload: 
 		{
-			id: "testDevice",
+			id: "testDevice"
 		}
 }
 ```
@@ -381,6 +381,45 @@ on failure:
 ```
 </details>
 
+#### Update Device Room
+Update the assigned room of a device
+```JavaScript
+{
+	type: "update device room",
+	payload: 
+		{
+			deviceId: "deviceId",
+			roomId: "roomId"
+		}
+}
+```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 200,
+			message: "Successfully updated deviceId's room"
+		}
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to update device room!"
+		}
+}
+```
+</details>
+
 #### Delete Device
 Delete a device
 ```JavaScript
@@ -388,7 +427,7 @@ Delete a device
 	type: "delete device",
 	payload: 
 		{
-			id: "deviceID",
+			id: "deviceID"
 		}
 }
 ```
@@ -414,6 +453,44 @@ on failure:
 		{
 			statusCode: 500,
 			message: "Failed to delete device!"
+		}
+}
+```
+</details>
+
+#### Remove Your Device Association
+Removes the specified device from the logged in user
+```JavaScript
+{
+	type: "delete yourself from device",
+	payload: 
+		{
+			deviceId: "deviceID"
+		}
+}
+```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 200,
+			message: "Successfully deleted user from device!"
+		}
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to remove user from device."
 		}
 }
 ```
@@ -614,6 +691,47 @@ on failure:
 ```
 </details>
 
+
+#### Remove User Device Association
+Removes the specified device from the specified user
+```JavaScript
+{
+	type: "delete user from device",
+	payload: 
+		{
+			deviceId: "deviceID",
+                        userId: "userID"
+		}
+}
+```
+<details>
+<summary>Response</summary>
+
+on success:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 200,
+			message: "Successfully deleted user from device!"
+		}
+}
+```
+on failure:
+```JavaScript
+{
+	type: "action response",
+	payload: 
+		{
+			statusCode: 500,
+			message: "Failed to remove user from device."
+		}
+}
+```
+</details>
+
+
 ## Available Messages backend -> frontend:
 ### Device list
 Initial list of devices that the user has access to when connection is established. (note that fields like schedule are still missing)
@@ -682,6 +800,31 @@ If a user is online and gets assigned a new device by the admin this is the mess
             value: null,
             sensor: true,
             max_value: "100",
+            min_value: "0",
+            scale_name: null
+        }
+    }
+}
+```
+
+### User gets device unassigned
+Message that gets send to a user if a link between them and a device is removed.
+```JavaScript
+{
+    type: "removed device from user",
+    payload: {
+        deviceID: "deviceId",
+        content: {
+            id: "deviceId",
+            room: null,
+            type: "light",
+            online: true,
+            ip: "127.0.0.1",
+            name: "test",
+            description: "test",
+            sensor: false,
+            value: "1",
+            max_value: "1",
             min_value: "0",
             scale_name: null
         }
