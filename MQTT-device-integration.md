@@ -14,26 +14,15 @@ What do you have to do:
 }
  ```
 When that is done it can be checked if the server has registered the device by connecting to the websocket through postman.  
-First create an account by sending a post request to: `http://localhost:8081/signup` with this body:
-```JSON
-{
-    "username": "user",
-    "password": "password"
-}
-```
-Update the users role from `user` to `admin` in the db. (Connect via the VSCode database client extension):  
-```SQL
-UPDATE USERS SET type='admin' WHERE username='user';
-```
+Add a connection between your user and the device, the userId has to be retrieved from the database itself for now.
 After send a login request to `http://localhost:8081/login`, this retrieves a new access token:
 ```JSON
 {
-    "username": "user",
+    "username": "admin",
     "password": "password"
 }
 ```
 Then connect to the websocket with the access token you got from before: `ws://localhost:8080?token=<YOURTOKEN>`  
-Now add a connection between your user and the device, the userId has to be retrieved from the database itself for now.
 ```JSON
 {
     "type": "add user to device",
